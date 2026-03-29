@@ -1,0 +1,75 @@
+# 合成参数配置
+
+synthesis:
+  # 内部 API 配置
+  api:
+    provider: "internal"     # internal / openai_compatible
+    models:
+      - name: "glm"
+        endpoint: "${INTERNAL_GLM_ENDPOINT}"
+        api_key: "${INTERNAL_API_KEY}"
+      - name: "qwen3"
+        endpoint: "${INTERNAL_QWEN3_ENDPOINT}"
+        api_key: "${INTERNAL_API_KEY}"
+    timeout: 60
+    max_retries: 3
+    rate_limit_rpm: 60
+
+  # 种子挑选
+  seed_selection:
+    per_label: 300           # 每标签抽取数量
+    min_text_length: 10
+    max_text_length: 2000
+    prefer_high_confidence: true
+
+  # 模板配置
+  templates:
+    variant:
+      enabled: true
+      variants_per_seed: 5
+      prompt_file: "prompts/variant.txt"
+    rule_pair:
+      enabled: true
+      samples_per_rule: 8
+      prompt_file: "prompts/rule_pair.txt"
+    scene:
+      enabled: true
+      samples_per_combo: 100  # 每个 (场景, 标签) 组合
+      scenes:
+        - "商品评论"
+        - "商品描述"
+        - "直播弹幕"
+        - "用户私信"
+        - "投诉/举报"
+        - "商家回复"
+      prompt_file: "prompts/scene.txt"
+    adversarial:
+      enabled: true
+      samples_per_label: 200
+      prompt_file: "prompts/adversarial.txt"
+    cot:
+      enabled: true
+      prompt_file: "prompts/cot.txt"
+
+  # 批量生成
+  batch:
+    batch_size: 10           # 每次 API 调用生成的样本数
+    save_interval: 100       # 每生成 N 条保存一次
+    output_dir: "data/synthetic/"
+
+# 质量阈值
+quality:
+  cross_validate_threshold: 0.85   # 标签一致率阈值
+  dedup_cosine_threshold: 0.95     # 语义去重阈值
+  min_text_length: 5
+  max_text_length: 10000
+  human_sample_ratio: 0.05         # 人工抽检比例
+
+# 数据混合
+mixing:
+  risk_ratio: 0.6                  # 风控数据占比
+  general_ratio: 0.4               # 通用数据占比
+  shuffle_seed: 42
+  train_ratio: 0.85
+  val_ratio: 0.10
+  test_ratio: 0.05

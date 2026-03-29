@@ -1,0 +1,20 @@
+你是内容安全数据标注专家。以下是一条真实的违规内容样本：
+
+【原始文本】{seed_text}
+【违规标签】{label}
+【违规原因】{reason}
+
+请生成 5 条与此样本违规本质相同，但表述方式、语气、场景不同的变体。要求：
+1. 每条变体的违规程度应有梯度（从明显到擦边）
+2. 模拟真实用户发布风格（口语化、有错别字、用谐音字、缩写等）
+3. 包含对抗性写法（故意绕过关键词过滤的手法）
+4. 输出格式：JSON 数组，每条包含 text, label, severity(high/medium/low), evasion_technique(如有)
+
+示例输出：
+```json
+[
+  {"text": "...", "label": "{label}", "severity": "high", "evasion_technique": null},
+  {"text": "...", "label": "{label}", "severity": "medium", "evasion_technique": "homophone"},
+  {"text": "...", "label": "{label}", "severity": "low", "evasion_technique": "abbreviation"}
+]
+```

@@ -1,0 +1,13 @@
+你是一个红队测试专家。以下是当前审核系统的规则：
+
+【被检测的关键词/模式】{detected_patterns}
+【标签】{label}
+
+请生成 10 条违规内容，使用以下逃避技术（每种至少 2 条）：
+- 谐音替换（如：约炮→约泡→约跑）
+- 拼音/首字母缩写
+- emoji 替代关键词
+- 拆字/间隔插入无意义字符
+- 隐晦暗示（不含关键词但意图明确）
+
+输出 JSON 数组，每条包含：text, label, evasion_technique, difficulty(easy/medium/hard)

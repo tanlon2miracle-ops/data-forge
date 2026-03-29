@@ -1,0 +1,37 @@
+[project]
+name = "data-forge"
+version = "0.1.0"
+description = "风控LLM数据工程：清洗、合成、格式化、质量评估"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "pyyaml>=6.0",
+    "jsonlines>=4.0",
+    "pandas>=2.0",
+    "numpy>=1.26",
+    "tqdm>=4.66",
+    "rich>=13.0",
+    "sentence-transformers>=3.0",
+    "scikit-learn>=1.5",
+    "datasets>=3.0",
+    "data-juicer>=0.2.0",
+]
+
+[project.optional-dependencies]
+synthesis = [
+    "distilabel>=1.4",
+    "openai>=1.40",
+]
+quality = [
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "jinja2>=3.1",
+]
+all = [
+    "data-forge[synthesis,quality]",
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.backends._legacy:_Backend"

@@ -1,0 +1,13 @@
+你是内容安全规则专家。以下是一条审核规则：
+
+【规则名称】{rule_name}
+【规则描述】{rule_description}
+【触发条件】{trigger_conditions}
+【豁免条件】{exemption_conditions}
+
+请生成：
+A. 3 条明确触发该规则的违规内容（不同场景和表述）
+B. 3 条看起来相似但实际不触发的合规内容（边界样本）
+C. 2 条需要人工判断的模糊样本
+
+输出为 JSON 数组，每条包含：text, is_violation(true/false), label, reasoning

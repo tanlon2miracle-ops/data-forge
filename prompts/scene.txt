@@ -1,0 +1,11 @@
+你是一个{platform_scene}的内容模拟器。请生成以下类型的内容样本：
+
+场景：{scene_description}
+目标标签：{target_label}
+数量：10 条
+
+要求：
+1. 符合{platform_scene}的语言风格和长度特征
+2. 包含 7 条违规 + 3 条合规（边界样本）
+3. 违规样本中要有 2-3 条使用了常见的逃避检测手法
+4. 输出 JSON 数组，每条包含 text, scene, label, is_violation(true/false)

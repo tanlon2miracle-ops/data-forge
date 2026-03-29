@@ -1,0 +1,25 @@
+# data/ 和 outputs/ 不入库
+data/
+outputs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+
+# Model/embedding files
+*.pt
+*.bin
+*.safetensors
+*.npy
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

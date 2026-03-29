@@ -1,0 +1,54 @@
+# 标签体系配置
+
+taxonomy:
+  version: "v1"
+  type: "single_label"   # 一期为单标签分类
+
+  # 一级标签（5 类）
+  labels:
+    pornography:
+      display: "色情低俗"
+      description: "色情、软色情、低俗擦边"
+      original_tags:
+        - "色情"
+        - "软色情"
+        - "低俗擦边"
+        - "低俗"
+
+    fraud:
+      display: "欺诈违规"
+      description: "诈骗话术、刷单、薅羊毛"
+      original_tags:
+        - "诈骗话术"
+        - "诈骗"
+        - "刷单"
+        - "薅羊毛"
+
+    prohibited:
+      display: "违禁内容"
+      description: "政治敏感、暴力恐怖"
+      original_tags:
+        - "政治敏感"
+        - "暴力恐怖"
+        - "暴力"
+        - "政治"
+
+    platform_violation:
+      display: "平台违规"
+      description: "导流、辱骂、平台负面、商品负面"
+      original_tags:
+        - "导流"
+        - "辱骂"
+        - "平台负面"
+        - "商品负面"
+
+    pass:
+      display: "正常"
+      description: "合规内容"
+      original_tags:
+        - "pass"
+        - "合规"
+        - "正常"
+
+  # 未映射标签的默认处理
+  unknown_handling: "flag_for_review"  # flag_for_review | drop | map_to_pass
